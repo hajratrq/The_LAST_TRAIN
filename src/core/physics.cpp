@@ -111,7 +111,7 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
                  const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                  int emergencyTripsLeft, bool lift2Operational)
                  {
-                   if(connType==CONN_DOOR)
+    if(connType==CONN_DOOR)
     return 1;
     else if(connType==CONN_WINDOW)
     return 1;
@@ -124,6 +124,15 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
     }
     else if(connType==CONN_SOLID_WALL)
     return 0;
+    else if(connType==CONN_STAIRS)
+    return 1;
+    else if (connType==CONN_LIFT1)
+    return 1;
+    else if(connType==CONN_LIFT2)
+    {
+      if(lift2Operational==1 || emergencyTripsLeft>0)
+      return 0;
+    }
     else 
     return 0;
                  }
