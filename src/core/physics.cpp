@@ -3,6 +3,7 @@
 #include "config.h"
 const char CONN_LIFT1='A';
 const char CONN_LIFT2 = 'B';
+const char CONN_STAIRS = 'S';
 // Movement validation and resource adjustments without structures
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
@@ -58,7 +59,24 @@ else
   lower_floor=toF;
   higher_floor=fromF;
  }
-
+  if(fromR==1 && toR==1)  //because stairs are only avaialable in the room 1 of the floors.....
+  {
+    if(lower_floor==1 && higher_floor==2)
+    {
+      outConnType=CONN_STAIRS;
+      return 1;
+    }
+    else if(lower_floor==2 && higher_floor==3)
+    {
+      outConnType=CONN_STAIRS;
+      return 1;
+    }
+    else if(lower_floor==4 && higher_floor==5)
+    {
+      outConnType=CONN_STAIRS;
+      return 1;
+    }
+  }
 }
 }
 
