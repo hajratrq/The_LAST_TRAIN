@@ -131,6 +131,8 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
     else if(connType==CONN_LIFT2)
     {
       if(lift2Operational==1 || emergencyTripsLeft>0)
+      return 1;
+      else
       return 0;
     }
     else 
