@@ -67,7 +67,9 @@ bool loadGameStateFromFile(const char* filename,
                            {
                              ifstream file(filename);
                              if (!file)
+                             {
                               return 0;
+                             }
                               int tempPlayerFloor , tempPlayerRoom , tempEnergy , tempTime , tempScore , tempInventoryCount , tempEmergencyTripsLeft, tempEntityCounts[NUM_FLOORS][ROOMS_PER_FLOOR];
                               char tempInventory[MAX_INVENTORY_CAPACITY] , tempRoomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];
                               bool tempObjectives[NUM_OBJECTIVES];
@@ -153,31 +155,31 @@ bool loadGameStateFromFile(const char* filename,
                             for(int i=0 ; i<inventoryCount ; i++)
                              {
                               inventory[i] = tempInventory[i];
-                              }
-                              for(int i=0 ; i<NUM_OBJECTIVES ; i++)
+                             }
+                            for(int i=0 ; i<NUM_OBJECTIVES ; i++)
                              {
                               objectives[i] = tempObjectives[i];
-                              }
-                              for(int i=0 ; i<NUM_FLOORS ; i++)
+                             }
+                            for(int i=0 ; i<NUM_FLOORS ; i++)
                               {
                               for(int j=0 ; j<ROOMS_PER_FLOOR ; j++)
-                              {
-                                  entityCounts[i][j] = tempEntityCounts[i][j];
-                              }
+                               {
+                                 entityCounts[i][j] = tempEntityCounts[i][j];
                                }
-                               for(int i=0 ; i<NUM_FLOORS ; i++)
+                              }
+                             for(int i=0 ; i<NUM_FLOORS ; i++)
                                {
                                 for(int j=0 ; j<ROOMS_PER_FLOOR ; j++)
                                  {
                                  for(int k=0 ; k<entityCounts[i][j] ; k++)
-                                 {
+                                  {
                                   roomEntities[i][j][k] = tempRoomEntities[i][j][k];
                                   }
-                                   }
+                                 }
                                 }
                              file.close();
                              return 1;
-                           }
+                            }
 
 void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
