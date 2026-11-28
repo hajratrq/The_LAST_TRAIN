@@ -1,6 +1,8 @@
 #include "physics.h"
 #include "util.h"
 #include "config.h"
+const char CONN_LIFT1='A';
+const char CONN_LIFT2 = 'B';
 // Movement validation and resource adjustments without structures
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
@@ -23,8 +25,9 @@ if(fromF<1 || fromF>5)
  {
   return 0;
  }
-if(fromF!=toF)
- return 0;
+ if(fromF==toF)
+ {
+
 if(toR!=(fromR+1) && toR!=(fromR-1))
  return 0;
 int floor_index=fromF-1;
@@ -41,6 +44,22 @@ if(outConnType==CONN_NONE)
 return 0;
 else
 return 1;
+}
+else
+{
+ int lower_floor, higher_floor;
+ if(fromF<toF)
+ {
+  lower_floor=fromF;
+  higher_floor=toF;
+ }
+ else
+ {
+  lower_floor=toF;
+  higher_floor=fromF;
+ }
+
+}
 }
 
 bool canTraverse(int targetFloor, int targetRoom, char connType,
