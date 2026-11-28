@@ -26,7 +26,7 @@ if(fromF<1 || fromF>5)
  {
   return 0;
  }
- if(fromF==toF)
+ if(fromF==toF) //horizontal connection
  {
 
 if(toR!=(fromR+1) && toR!=(fromR-1))
@@ -46,7 +46,7 @@ return 0;
 else
 return 1;
 }
-else
+else //vertical connection
 {
  int lower_floor, higher_floor;
  if(fromF<toF)
@@ -77,7 +77,34 @@ else
       return 1;
     }
   }
+  if(lower_floor==1 && higher_floor==2) //lift 1
+  {
+    if((fromR==2 || fromR==3) && (toR==2 || toR==3))
+    {
+    outConnType = CONN_LIFT1;
+    return 1;
+    }
+  } 
+  if(fromR==4 && toR==4) //lift2
+  {
+    if(lower_floor==2 && higher_floor==4)
+    {
+    outConnType = CONN_LIFT2;
+    return 1;
+    }
+    else if (lower_floor==2 && higher_floor==5)
+    {
+    outConnType = CONN_LIFT2;
+    return 1;
+    }
+    else if (lower_floor==4 && higher_floor==5)
+    {
+    outConnType = CONN_LIFT2;
+    return 1;
+    }
+  }
 }
+return 0;
 }
 
 bool canTraverse(int targetFloor, int targetRoom, char connType,
