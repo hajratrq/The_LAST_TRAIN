@@ -7,6 +7,22 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
                          char& outConnType)
 {
 outConnType=CONN_NONE;
+if(fromF<1 || fromF>5)
+ {
+  return 0;
+ }
+ if(fromR<1 || fromR>4)
+ {
+  return 0;
+ }
+ if(toF<1 || toF>5)
+ {
+  return 0;
+ }
+ if(toR<1 || toR>4)
+ {
+  return 0;
+ }
 if(fromF!=toF)
  return 0;
 if(toR!=(fromR+1) && toR!=(fromR-1))
