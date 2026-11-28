@@ -69,31 +69,57 @@ bool loadGameStateFromFile(const char* filename,
                              if (!file)
                               return 0;
                              file>>playerFloor;
+                             if(file.fail())
+                              return 0;
                              if(playerFloor<1 || playerFloor>NUM_FLOORS)
                               return 0;
                              file>>playerRoom;
+                             if(file.fail())
+                              return 0;
                              if(playerRoom<1 || playerRoom>ROOMS_PER_FLOOR)
                               return 0;
                              file>>energy;
+                              if(file.fail())
+                              return 0;
+                              if(energy<0 || energy>MAX_ENERGY)
+                               return 0;
                              file>>time;
+                              if(file.fail())
+                              return 0;
+                             if(time<0 || time>MAX_TIME)
+                              return 0;
                              file>>score;
+                              if(file.fail())
+                              return 0;
                              file>>inventoryCount;
+                              if(file.fail())
+                              return 0;
                              if(inventoryCount<0 || inventoryCount>MAX_INVENTORY_CAPACITY)
                               return 0;
                              file>>emergencyTripsLeft;
+                              if(file.fail())
+                              return 0;
+                             if(emergencyTripsLeft<0 || emergencyTripsLeft>3)
+                              return 0;
                               for(int i=0 ; i<inventoryCount ; i++)
                              {
                               file>>inventory[i];
+                              if(file.fail())
+                               return 0;
                               }
                                for(int i=0 ; i<NUM_OBJECTIVES ; i++)
                                {
                                file>>objectives[i];
+                               if(file.fail())
+                               return 0;
                                  }
                                   for(int i=0 ; i<NUM_FLOORS ; i++ )
                               {
                               for(int j=0 ; j<ROOMS_PER_FLOOR ; j++)
                                { 
                              file>>entityCounts[i][j];
+                             if(file.fail())
+                               return 0;
                              if(entityCounts[i][j]<0 || entityCounts[i][j]>MAX_ENTITIES_PER_ROOM)
                                return 0;
                                }
@@ -105,6 +131,8 @@ bool loadGameStateFromFile(const char* filename,
                              for(int k=0 ; k<entityCounts[i][j] ; k++)
                              {
                              file>>roomEntities[i][j][k];
+                             if(file.fail())
+                               return 0;
                               }
                                }
                                }
