@@ -105,7 +105,9 @@ bool loadGameStateFromFile(const char* filename,
                               if(file.fail())
                               return 0;
                              if(tempEmergencyTripsLeft<0 || tempEmergencyTripsLeft>3)
-                              return 0;
+                             { 
+                             return 0;
+                             }
                               for(int i=0 ; i<tempInventoryCount ; i++)
                              {
                               file>>tempInventory[i];
@@ -188,15 +190,16 @@ void writeGameSummaryReport(const char* filename,
                              ofstream file(filename);
                              if (!file)
                               return ;
+                              const char *objectiveNames[NUM_OBJECTIVES]={"MASTER KEY" , "Clue 4" , "Clue 2" , "Clue 7" , "Cabinet Unlocked" , "Train Key" , "Fuse Collected" , "Fuse Installed" , "Lift Pass" , "Lift 2 Active" , "Passenger Rescued" , "Cat Carrier" , "Cat Secured" , "Train Prepared" , "Mission Won" , "Mission Failed"};
                              file<<"Final score : "<<score<<endl;
                              file<<"Remaining Energy : "<<remainingEnergy<<endl;
                              file<<"Remaining Time : "<<remainingTime<<endl;
                              for(int i=0 ; i<NUM_OBJECTIVES ; i++)
                                {
                                if(objectives[i]==1)
-                                file<<"Completed"<<endl;
+                                file<<objectiveNames[i]<<": Completed "<<endl;
                                else
-                                file<<"Not Completed"<<endl;
+                                file<<objectiveNames[i]<<": Not Completed"<<endl;
                                  }
                               if(victory==0)
                               file<<"You Failed!!"<<endl;
