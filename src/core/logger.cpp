@@ -68,42 +68,45 @@ bool loadGameStateFromFile(const char* filename,
                              ifstream file(filename);
                              if (!file)
                               return 0;
-                             file>>playerFloor;
+                              int tempPlayerFloor , tempPlayerRoom , tempEnergy , tempTime , tempScore , tempInventoryCount , tempEmergencyTripsLeft;
+                              char tempInventory[MAX_INVENTORY_CAPACITY];
+                              bool tempObjectives[NUM_OBJECTIVES];
+                             file>>tempPlayerFloor;
                              if(file.fail())
                               return 0;
-                             if(playerFloor<1 || playerFloor>NUM_FLOORS)
+                             if(tempPlayerFloor<1 || tempPlayerFloor>NUM_FLOORS)
                               return 0;
-                             file>>playerRoom;
+                             file>>tempPlayerRoom;
                              if(file.fail())
                               return 0;
-                             if(playerRoom<1 || playerRoom>ROOMS_PER_FLOOR)
+                             if(tempPlayerRoom<1 || tempPlayerRoom>ROOMS_PER_FLOOR)
                               return 0;
-                             file>>energy;
+                             file>>tempEnergy;
                               if(file.fail())
                               return 0;
-                              if(energy<0 || energy>MAX_ENERGY)
+                              if(tempEnergy<0 || tempEnergy>MAX_ENERGY)
                                return 0;
-                             file>>time;
+                             file>>tempTime;
                               if(file.fail())
                               return 0;
-                             if(time<0 || time>MAX_TIME)
+                             if(tempTime<0 || tempTime>MAX_TIME)
                               return 0;
-                             file>>score;
+                             file>>tempScore;
                               if(file.fail())
                               return 0;
-                             file>>inventoryCount;
+                             file>>tempInventoryCount;
                               if(file.fail())
                               return 0;
-                             if(inventoryCount<0 || inventoryCount>MAX_INVENTORY_CAPACITY)
+                             if(tempInventoryCount<0 || tempInventoryCount>MAX_INVENTORY_CAPACITY)
                               return 0;
-                             file>>emergencyTripsLeft;
+                             file>>tempEmergencyTripsLeft;
                               if(file.fail())
                               return 0;
-                             if(emergencyTripsLeft<0 || emergencyTripsLeft>3)
+                             if(tempEmergencyTripsLeft<0 || tempEmergencyTripsLeft>3)
                               return 0;
-                              for(int i=0 ; i<inventoryCount ; i++)
+                              for(int i=0 ; i<tempInventoryCount ; i++)
                              {
-                              file>>inventory[i];
+                              file>>tempInventory[i];
                               if(file.fail())
                                return 0;
                               }
@@ -115,7 +118,7 @@ bool loadGameStateFromFile(const char* filename,
                                return 0;
                                if(objective_value!=0 && objective_value!=1)
                                 return 0;
-                               objectives[i]=objective_value;
+                               tempObjectives[i]=objective_value;
                                  }
                                   for(int i=0 ; i<NUM_FLOORS ; i++ )
                               {
