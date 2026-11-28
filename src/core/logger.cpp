@@ -107,11 +107,15 @@ bool loadGameStateFromFile(const char* filename,
                               if(file.fail())
                                return 0;
                               }
+                              int objective_value;
                                for(int i=0 ; i<NUM_OBJECTIVES ; i++)
                                {
-                               file>>objectives[i];
+                               file>>objective_value[i];
                                if(file.fail())
                                return 0;
+                               if(objective_value!=0 && objective_value!=1)
+                                return 0;
+                               objectives[i]=objective_value;
                                  }
                                   for(int i=0 ; i<NUM_FLOORS ; i++ )
                               {
