@@ -9,7 +9,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft)
                      {
-                      printHeader("Player Dashboard");
+                      printHeader("***PLAYER DASHBOARD***");
                       if(playerFloor<1 || playerFloor>5)
                       {
                         cout<<"Invalid floor Number"<<endl;
@@ -27,27 +27,27 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                         cout<<"Invalid energy"<<endl;
                         return;
                       }
-                      cout<<"Energy : "<<energy<<endl;
+                      cout<<"Energy : "<< energy<<endl;
                        if(time<0 || time>MAX_TIME)
                       {
                         cout<<"Invalid time"<<endl;
                         return;
                       }
-                      cout<<"Time : "<<time<<endl;
-                      cout<<"Score : "<<score<<endl;
+                      cout<<"Time : "<< time<<endl;
+                      cout<<"Score : "<< score<<endl;
                        if(inventoryCount>MAX_INVENTORY_CAPACITY || inventoryCount<0)
                       {
                         cout<<"Invalid Inventory Count!!!"<<endl;
                         return ;
                       }
-                      cout<<"Inventory Count : "<<inventoryCount<<endl;
+                      cout<<"Inventory Count : "<< inventoryCount<<endl;
                       if(emergencyTripsLeft<0 || emergencyTripsLeft>3)
                       {
                         cout<<"Invalid emergency trips"<<endl;
                         return;
                       }
-                      cout<<"Emergency Trips Left : "<<emergencyTripsLeft<<endl;
-                      printHeader("Inventory");
+                      cout<<"Emergency Trips Left : "<< emergencyTripsLeft<<endl;
+                      printHeader("~~INVENTORY~~");
                       cout<<"Inventory : ";
                       for(int i=0 ; i<inventoryCount ; i++)
                       {
