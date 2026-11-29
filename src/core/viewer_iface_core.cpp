@@ -103,7 +103,10 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
                         cout<<"Invalid room Number"<<endl;
                         return;
                       } 
-   cout<<"         Rooms"<<endl;                           
+   cout<<"         Rooms"<<endl;   
+    const char connections[NUM_FLOORS][ROOMS_PER_FLOOR-1]={
+      {'W' , 'D' , 'D'} , {'D' , ' ' , 'D'} , {'L' , 'W' , 'D'} , {'W' , '#' , 'D'} , {'D' , 'D' , 'W'}
+    };                    
   for(int i=NUM_FLOORS ; i>=1 ; i--)
   {
     cout<<"Floor "<<i<<" : ";
@@ -113,10 +116,35 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
       cout<<"P"<<" (F"<<i<<"-R"<<j<<") ";
      else
       cout<<"F"<<i<<"-R"<<j<<" ";
+      if(j<ROOMS_PER_FLOOR)
+       cout<<" -"<<connections[i-1][j-1]<<"- ";
+    }
+    if(i==1)
+    {
+     cout<<" Stairs : S1 at R1 ";
+     cout<<" Lift 1 at R2/R3 ";
+    }
+    else if (i==2)
+    {
+     cout<<" Stairs: S1,S2 at R1 ";
+     cout<<" Lift 1 at R2/R3 ";
+     cout<<" Lift 2 at R4 ";
+    }
+    else if (i==3)
+    { 
+     cout<<" Stairs: S2 at R1 ";
+    }
+    else 
+    {
+     cout<<" Stairs: S3 at R1 ";
+     cout<<" Lift 2 at R4 ";
     }
     cout<<endl;
   }
-  cout<<"P = Player's current position";
+  cout<<"P = Player's current position"<<endl;
+  cout<<"D = Door , W = Window , L = Locked Door , # = Wall"<<endl;
+  cout<<"Lift 1 = R2/R3 on Floors 1 and 2"<<endl;
+  cout<<"Lift 2 = R4 on Floors 2, 4 and 5"<<endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
