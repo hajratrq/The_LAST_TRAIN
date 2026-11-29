@@ -105,7 +105,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
                       } 
    cout<<"         Rooms"<<endl;   
     const char connections[NUM_FLOORS][ROOMS_PER_FLOOR-1]={
-      {'W' , 'D' , 'D'} , {'D' , ' ' , 'D'} , {'L' , 'W' , 'D'} , {'W' , '#' , 'D'} , {'D' , 'D' , 'W'}
+      {'W' , ' ' , 'D'} , {'D' , ' ' , 'D'} , {'L' , 'W' , 'D'} , {'W' , '#' , 'D'} , {'D' , 'D' , 'W'}
     };                    
   for(int i=NUM_FLOORS ; i>=1 ; i--)
   {
@@ -113,9 +113,13 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
     for(int j=1 ; j<=ROOMS_PER_FLOOR ; j++)
     {
      if(i==playerFloor && j==playerRoom)
+     {
       cout<<"P"<<" (F"<<i<<"-R"<<j<<") ";
+     }
      else
+     {
       cout<<"F"<<i<<"-R"<<j<<" ";
+     }
       if(j<ROOMS_PER_FLOOR)
        cout<<" -"<<connections[i-1][j-1]<<"- ";
     }
