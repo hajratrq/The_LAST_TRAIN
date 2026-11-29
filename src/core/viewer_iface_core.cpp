@@ -1,7 +1,7 @@
 #include "viewer_iface.h"
 #include "util.h"
 #include<iostream>
-#include<string>
+#include "level.h"
 using namespace std;
 
 // Terminal UI and dashboard rendering using primitive parameters
@@ -12,38 +12,38 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                       printHeader("Player Dashboard");
                       if(playerFloor<1 || playerFloor>5)
                       {
-                        cout<<"Invalid floor Number";
+                        cout<<"Invalid floor Number"<<endl;
                         return;
                       }
                       cout<<"Player's Floor Number : "<<playerFloor<<endl;
                        if(playerRoom<1 || playerRoom>4)
                       {
-                        cout<<"Invalid room Number";
+                        cout<<"Invalid room Number"<<endl;
                         return;
                       }
                       cout<<"Player's Room Number : "<<playerRoom<<endl;
                        if(energy<0 || energy>MAX_ENERGY)
                       {
-                        cout<<"Invalid energy";
+                        cout<<"Invalid energy"<<endl;
                         return;
                       }
                       cout<<"Energy : "<<energy<<endl;
                        if(time<0 || time>MAX_TIME)
                       {
-                        cout<<"Invalid time";
+                        cout<<"Invalid time"<<endl;
                         return;
                       }
                       cout<<"Time : "<<time<<endl;
                       cout<<"Score : "<<score<<endl;
                        if(inventoryCount>MAX_INVENTORY_CAPACITY || inventoryCount<0)
                       {
-                        cout<<"Invalid Inventory Count!!!";
+                        cout<<"Invalid Inventory Count!!!"<<endl;
                         return ;
                       }
                       cout<<"Inventory Count : "<<inventoryCount<<endl;
                       if(emergencyTripsLeft<0)
                       {
-                        cout<<"Invalid emergency trips";
+                        cout<<"Invalid emergency trips"<<endl;
                         return;
                       }
                       cout<<"Emergency Trips Left : "<<emergencyTripsLeft<<endl;
@@ -51,7 +51,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                       cout<<"Inventory : ";
                       for(int i=0 ; i<inventoryCount ; i++)
                       {
-                       cout<<inventory[i]<<" ";
+                       cout<<getEntityName(inventory[i])<<" ";
                       }
                       cout<<endl;
                      }
@@ -62,17 +62,17 @@ void renderRoomDetails(int floor, int room,
                        {
                         if(floor<1 || floor>5)
                       {
-                        cout<<"Invalid floor Number";
+                        cout<<"Invalid floor Number"<<endl;
                         return;
                       }
                        if(room<1 || room>4)
                       {
-                        cout<<"Invalid room Number";
+                        cout<<"Invalid room Number"<<endl;
                         return;
                       }
                       if(entityCount<0 || entityCount>MAX_ENTITIES_PER_ROOM)
                       {
-                        cout<<"invalid entity count";
+                        cout<<"invalid entity count"<<endl;
                         return;
                       }
                         cout<<"Entity Count : "<<entityCount<<endl;
@@ -85,7 +85,7 @@ void renderRoomDetails(int floor, int room,
                         cout<<"Room Entities : ";
                         for(int i=0 ; i<entityCount ; i++)
                         {
-                            cout<<roomEntities[floor-1][room-1][i]<<" ";
+                            cout<<getEntityName(roomEntities[floor-1][room-1][i])<<" ";
                         }
                       }
                        cout<<endl;
@@ -95,12 +95,12 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
    if(playerFloor<1 || playerFloor>5)
                       {
-                        cout<<"Invalid floor Number";
+                        cout<<"Invalid floor Number"<<endl;
                         return;
                       }
   if(playerRoom<1 || playerRoom>4)
                       {
-                        cout<<"Invalid room Number";
+                        cout<<"Invalid room Number"<<endl;
                         return;
                       } 
    cout<<"         Rooms"<<endl;                           
