@@ -189,15 +189,17 @@ void writeGameSummaryReport(const char* filename,
                             {
                              ofstream file(filename);
                              if (!file)
+                             {
                               return ;
-                              const char *objectiveNames[NUM_OBJECTIVES]={"MASTER KEY" , "Clue 4" , "Clue 2" , "Clue 7" , "Cabinet Unlocked" , "Train Key" , "Fuse Collected" , "Fuse Installed" , "Lift Pass" , "Lift 2 Active" , "Passenger Rescued" , "Cat Carrier" , "Cat Secured" , "Train Prepared" , "Mission Won" , "Mission Failed"};
+                             }
+                              const char *objectiveNames[NUM_OBJECTIVES]={"Master Key" , "Clue 4" , "Clue 2" , "Clue 7" , "Cabinet Unlocked" , "Train Key" , "Fuse Collected" , "Fuse Installed" , "Lift Pass" , "Lift 2 Active" , "Passenger Rescued" , "Cat Carrier" , "Cat Secured" , "Train Prepared" , "Mission Won" , "Mission Failed"};
                              file<<"Final score : "<<score<<endl;
                              file<<"Remaining Energy : "<<remainingEnergy<<endl;
                              file<<"Remaining Time : "<<remainingTime<<endl;
                              for(int i=0 ; i<NUM_OBJECTIVES ; i++)
                                {
                                if(objectives[i]==1)
-                                file<<objectiveNames[i]<<": Completed "<<endl;
+                                file<<objectiveNames[i]<<": Completed"<<endl;
                                else
                                 file<<objectiveNames[i]<<": Not Completed"<<endl;
                                  }
