@@ -110,25 +110,25 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
     for(int j=1 ; j<=ROOMS_PER_FLOOR ; j++)
     {
      if(i==playerFloor && j==playerRoom)
-      cout<<"P"<<" ";
+      cout<<"P"<<" (F"<<i<<"-R"<<j<<") ";
      else
       cout<<"F"<<i<<"-R"<<j<<" ";
     }
     cout<<endl;
   }
 }
-void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
-    string objectiveNames[ ] = { "Master Key", "Clue 4" , "Clue 2" , "Clue 7" , "Cabinet Unlocked" , "Train Key" , "Fuse Collected" , "Fuse Installed" , "Lift Pass" , "Lift 2 Active" , "Passenger Rescued" , "Cat Carrier" , "Cat Secured" , "Train Prepared" , "Mission Won" , "Mission Failed" };
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
+{
+    const char *objectiveNames[ ] = { "Master Key", "Clue 4" , "Clue 2" , "Clue 7" , "Cabinet Unlocked" , "Train Key" , "Fuse Collected" , "Fuse Installed" , "Lift Pass" , "Lift 2 Active" , "Passenger Rescued" , "Cat Carrier" , "Cat Secured" , "Train Prepared" , "Mission Won" , "Mission Failed" };
     for(int i=0 ; i<NUM_OBJECTIVES ; i++)
     {
       if(objectives[i]==1)
       {
-        cout<<"[done] "<<objectiveNames[i]<<" "<<endl;
+        cout<<"[done] "<<objectiveNames[i]<<endl;
       }
       else
       {
-        cout<<"[  ] "<<objectiveNames[i]<<" "<<endl;
+        cout<<"[    ] "<<objectiveNames[i]<<endl;
       }
     }
-
 }
