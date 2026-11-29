@@ -41,7 +41,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                         return ;
                       }
                       cout<<"Inventory Count : "<<inventoryCount<<endl;
-                      if(emergencyTripsLeft<0)
+                      if(emergencyTripsLeft<0 || emergencyTripsLeft>3)
                       {
                         cout<<"Invalid emergency trips"<<endl;
                         return;
@@ -116,6 +116,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
     }
     cout<<endl;
   }
+  cout<<"P = Player's current position";
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
