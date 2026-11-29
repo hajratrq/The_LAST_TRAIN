@@ -30,43 +30,43 @@ bool loadBuildingMap(const char* filename,
     int floor = -1, room = -1;
     char arr1[MAX_LINE_LEN];
     while (file1.getline(arr1, MAX_LINE_LEN)) {
-        if (strlen(arr1) == 0) {
+        if (strlen(arr1) == 0 || stringEquals(arr1, "\r")) {
             break;
         }
         int length = strlen(arr1);
-            for (int i = 0;i < length;i++) {
-                int  remChar = length - i;
-                if (remChar >= 5) {
+        for (int i = 0;i < length;i++) {
+            int  remChar = length - i;
+            if (remChar >= 5) {
                 if ((arr1[i] == 'F') && (arr1[i + 1] >= '1' && arr1[i + 1] <= '5') && (arr1[i + 2] == '-')
                     && (arr1[i + 3] == 'R') && (arr1[i + 4] >= '1' && arr1[i + 4] <= '4')) {
                     floor = arr1[i + 1] - '0';
                     floor = floor - 1;
                     room = arr1[i + 4] - '0';
                     room = room - 1;
-                        if (remChar >= 11) {
-                            if (room < ROOMS_PER_FLOOR - 1) {
-                                char connection = arr1[i + 10];
-                                if (connection == CONN_DOOR || connection == CONN_WINDOW || connection == CONN_LOCKED_DOOR || connection == CONN_SOLID_WALL) {
-                                    if (remChar >= 12) {
-                                        if (connection == CONN_LOCKED_DOOR && arr1[i + 11] == '1') {
-                                            continue;
-                                        }
+                    if (remChar >= 11) {
+                        if (room < ROOMS_PER_FLOOR - 1) {
+                            char connection = arr1[i + 10];
+                            if (connection == CONN_DOOR || connection == CONN_WINDOW || connection == CONN_LOCKED_DOOR || connection == CONN_SOLID_WALL) {
+                                if (remChar >= 12) {
+                                    if (connection == CONN_LOCKED_DOOR && arr1[i + 11] == '1') {
+                                        continue;
                                     }
-                                    horizontalConn[floor][room] = connection;
-                                
-                                   }
                                 }
+                                horizontalConn[floor][room] = connection;
+
                             }
                         }
-                    }      
-                }  //for closing
-            } //while closing
+                    }
+                }
+            }
+        }  //for closing
+    } //while closing
     file1.clear();
     file1.seekg(0);  //file reading position  begining pey a jai gi 
-        while (file1.getline(arr1, MAX_LINE_LEN)) {
-            if (strlen(arr1) == 0) {
-                break;
-            }
+    while (file1.getline(arr1, MAX_LINE_LEN)) {
+        if (strlen(arr1) == 0 || stringEquals(arr1, "\r")) {
+            break;
+        }
         int length = strlen(arr1);
         for (int i = 0;i < length;i++) {
             int remChar = length - i;
@@ -224,91 +224,91 @@ bool loadInitialState(const char* filename,
     if (score < 0) {
         return false;
     }
-     return true;
-  }//fucntion closing bracket
- 
-  bool validateStartingRoom(
-      int startFloor, int startRoom,
-      const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
+    return true;
+}//fucntion closing bracket
 
-      // Check floor and room boundaries
-      if (startFloor < 0 || startFloor >= NUM_FLOORS) {
-          return false;
-      }
+bool validateStartingRoom( int startFloor,int startRoom,
+const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
+    startFloor = startFloor - 1;
+    startRoom = startRoom - 1;
+    // Check floor and room boundaries
+    if (startFloor < 0 || startFloor >= NUM_FLOORS) {
+        return false;
+    }
 
-      if (startRoom < 0 || startRoom >= ROOMS_PER_FLOOR) {
-          return false;
-      }
+    if (startRoom < 0 || startRoom >= ROOMS_PER_FLOOR) {
+        return false;
+    }
 
-      // Check left connection
-      if (startRoom > 0) {
-          char left = horizontalConn[startFloor][startRoom - 1];
+    // Check left connection
+    if (startRoom > 0) {
+        char left = horizontalConn[startFloor][startRoom - 1];
 
-          if (left == CONN_DOOR || left == CONN_WINDOW) {
-              return true;
-          }
-      }
+        if (left == CONN_DOOR || left == CONN_WINDOW) {
+            return true;
+        }
+    }
 
-      // Check right connection
-      if (startRoom < ROOMS_PER_FLOOR - 1) {
-          char right = horizontalConn[startFloor][startRoom];
+    // Check right connection
+    if (startRoom < ROOMS_PER_FLOOR - 1) {
+        char right = horizontalConn[startFloor][startRoom];
 
-          if (right == CONN_DOOR || right == CONN_WINDOW) {
-              return true;
-          }
-      }
+        if (right == CONN_DOOR || right == CONN_WINDOW) {
+            return true;
+        }
+    }
 
-      // Check staircase connections
-      if (startRoom == 0) {
-          return true;
-      }
+    // Check staircase connections
+    if (startRoom == 0) {
+        return true;
+    }
 
-      // Check Lift 1 connections
-      if (startFloor == 0 || startFloor == 1) {
-          if (startRoom == 1 || startRoom == 2) {
-              return true;
-          }
-      }
-      return false;
-  } // validateStartingRoom closing bracket
+    // Check Lift 1 connections
+    if (startFloor == 0 || startFloor == 1) {
+        if (startRoom == 1 || startRoom == 2) {
+            return true;
+        }
+    }
+    return false;
+} // validateStartingRoom closing bracket
 
-          const char* getEntityName(char entitySymbol) {
-              switch (entitySymbol) {
-              case ENT_MASTER_KEY:
-                  return "Master Key";
-              case ENT_ENERGY_PACK:
-                  return "Energy Pack";
-              case ENT_EMERGENCY_TOOLKIT:
-                  return "Emergency tool kit";
-              case ENT_CLUE_4:
-                      return "Clue 4";
-              case ENT_FUSE:
-                  return "Fuse";
-              case ENT_CAT:
-                  return "Cat";
-              case ENT_CONTROL_PANEL:
-                  return "Control panel";
-              case ENT_LIFT_PASS:
-                  return "Lift Pass";
-              case ENT_PASSENGER:
-                  return "Passenger";
-              case  ENT_MEDICAL_KIT:
-                  return "Medical kit";
-              case  ENT_EMERGENCY_CARD:
-                  return "Emergency Card";
-              case ENT_CLUE_2:
-                  return "Clue 2";
-              case ENT_CLUE_7:
-                  return "Clue 7";
-              case  ENT_CABINET_TRAIN_KEY:
-                  return "Cabinet Train Key";
-              case  ENT_CAT_CARRIER:
-                  return "Cat carrier";
-              case  ENT_OBSERVATION_TOKEN:
-                  return "Observation token";
-                  
-              default:
-                  return "Unknown Entity";
-              }
-          }
+const char* getEntityName(char entitySymbol) {
+    switch (entitySymbol) {
+    case ENT_MASTER_KEY:
+        return "Master Key";
+    case ENT_ENERGY_PACK:
+        return "Energy Pack";
+    case ENT_EMERGENCY_TOOLKIT:
+        return "Emergency tool kit";
+    case ENT_CLUE_4:
+        return "Clue 4";
+    case ENT_FUSE:
+        return "Fuse";
+    case ENT_CAT:
+        return "Cat";
+    case ENT_CONTROL_PANEL:
+        return "Control panel";
+    case ENT_LIFT_PASS:
+        return "Lift Pass";
+    case ENT_PASSENGER:
+        return "Passenger";
+    case  ENT_MEDICAL_KIT:
+        return "Medical kit";
+    case  ENT_EMERGENCY_CARD:
+        return "Emergency Card";
+    case ENT_CLUE_2:
+        return "Clue 2";
+    case ENT_CLUE_7:
+        return "Clue 7";
+    case  ENT_CABINET_TRAIN_KEY:
+        return "Cabinet Train Key";
+    case  ENT_CAT_CARRIER:
+        return "Cat carrier";
+    case  ENT_OBSERVATION_TOKEN:
+        return "Observation token";
+
+    default:
+        return "Unknown Entity";
+    }
+}
 
